@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        async function load() {
+            try{
+            const res = await fetch("http://localhost:3000/");
+            const data = await res.json();
+
+            document.getElementById("dibi").innerHTML = data.map(item => `<p>${item.text}</p>`).join("");
+            }
+            catch(error){
+                console.error(error);
+            }
+        }
+
+        async function adding(params) {
+            const input = document.getElementById("addu").value;
+
+            await fetch("http://localhost:3000/", {
+                method: "POST",
+                headers: {"Content-type": "application/json"},
+                body: JSON.stringify({text: input})
+            });
+
+            document.getElementById("addu").value="";
+            load();
+        }
+    </script>
+</head>
+<body>
+    <input type="text" id="addu">
+    <button onclick="load()">click</button>
+    <button onclick="adding()">add</button>
+    <div id="dibi"></div>
+</body>
+</html>
